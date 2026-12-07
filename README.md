@@ -1,128 +1,258 @@
 # BriefReady — Deterministic Scope Defense Workbench
 
-**Turn vague client requests into clear, evidence-backed project requirements.**
+**Turning vague client conversations into evidence-backed project briefs and verified sign-off messages.**
 
-BriefReady is an AI-powered scope management workbench designed to help freelancers, developers, and project teams avoid misunderstandings, unclear expectations, and scope creep.
-
-It analyzes client briefs, identifies confirmed requirements, highlights ambiguity, tracks changes, and helps create a clearer project sign-off.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20BriefReady-16a34a?style=for-the-badge)](https://brief-ready-blue.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/)
 
 ## 🚀 Live Demo
 
-**Coming soon** — deployment link will be added after deployment.
+**Try BriefReady:** https://brief-ready-blue.vercel.app/
+
+**GitHub Repository:** https://github.com/Mehuli15/BriefReady
+
+---
+
+## 📌 The Problem
+
+Freelancers and small development teams often receive vague project requirements through WhatsApp, email, and other messaging platforms.
+
+A client might say:
+
+> "I need a modern website ASAP with all the necessary features."
+
+But important details remain undefined:
+
+- How many pages are required?
+- Who will provide the content and images?
+- What does "modern" actually mean?
+- What is the expected deadline?
+- How many revisions are included?
+
+Traditional AI summarizers may turn these ambiguities into assumptions, creating misunderstandings, scope creep, and potential disputes.
+
+## 💡 Our Solution
+
+**BriefReady is an AI-powered Deterministic Scope Defense Workbench** that transforms unstructured client conversations into structured, evidence-backed project briefs.
+
+Instead of simply summarizing a conversation, BriefReady separates requirements into three categories:
+
+| Category | Purpose |
+|---|---|
+| 🟢 Confirmed | Explicitly stated requirements supported by original evidence |
+| 🟡 Unclear | Vague expressions that require clarification |
+| 🔴 Missing | Important decisions that have not yet been provided |
+
+Every extracted requirement is associated with its original text evidence. Missing decisions remain explicitly marked as `[TBC]` rather than being silently invented.
+
+**Our core principle: AI can assist with interpretation, but it must not manufacture project commitments.**
+
+---
 
 ## ✨ Key Features
 
-### 1. AI-Powered Brief Audit
-- Analyze client requirements using Google's Gemini API.
-- Extract confirmed facts from the original brief.
-- Identify vague or unclear requirements.
-- Highlight missing decisions that need client clarification.
-- Preserve exact client statements as supporting evidence.
+### 1. AI-Powered Scope Audit
+- Analyzes unstructured client requirements.
+- Extracts confirmed facts with verbatim evidence.
+- Detects ambiguous expressions and explains why they need clarification.
+- Identifies missing project decisions.
+- Uses structured AI output to organize the audit.
 
 ### 2. Evidence-Based Requirement Tracking
-- Keep original client statements connected to extracted requirements.
-- Track requirements that were clarified or changed later.
-- Distinguish initially confirmed facts, later clarifications, and reviewer edits.
-- Help identify inconsistencies between original evidence and updated requirements.
+- Maintains original requirement evidence.
+- Distinguishes initially confirmed facts from later clarifications.
+- Uses a deterministic substring verification approach to validate extracted quotations against the source text.
+- Helps prevent unsupported statements from being presented as confirmed facts.
 
 ### 3. Clarification Management
-- Review and edit unclear requirements.
-- Identify missing project decisions.
-- Reduce duplicate or overlapping clarification points.
-- Make unresolved expectations easier to communicate.
+- Allows users to resolve missing decisions.
+- Supports editable requirement values.
+- Keeps updated requirements connected to their original evidence.
+- Distinguishes blocker decisions from nice-to-know information.
 
-### 4. Deliverables Checklist
-- Review project deliverables.
-- Add, edit, and remove deliverables.
-- Track what is included in the agreed project scope.
+### 4. Deliverables Management
+- Organizes project deliverables.
+- Helps users identify and manage what is included in the agreed scope.
+- Makes deliverable expectations clearer before project sign-off.
 
 ### 5. Sign-Off Workbench
-- Generate a structured scope sign-off summary.
-- Distinguish different types of requirement updates visually.
-- Include protective scope guardrails.
-- Copy the final sign-off for sharing with clients.
+Generates a ready-to-send client confirmation message containing:
 
-### 6. Tone Shifter
-- Rewrite client-facing messages for WhatsApp and Email.
-- Choose Informal, Neutral, or Formal tone.
-- Edit the generated message before copying.
-- Preserve the original meaning, facts, deadlines, budget, deliverables, and commitments.
+- Project sign-off
+- Confirmed scope
+- Items requiring clarification
+- Pending decisions
+- Protective guardrails
 
-### 7. Local Persistence
-- Save the working brief and audit results in browser local storage.
-- Restore saved work when the application is reopened in the same browser.
+Unresolved decisions remain explicitly marked as `[TBC]`.
 
-## 🛠️ Tech Stack
+### 6. Provenance Overlay
+BriefReady visually distinguishes the origin of information:
 
-| Technology | Purpose |
-|---|---|
-| Next.js | Application framework |
-| React | User interface |
-| TypeScript | Type-safe development |
-| Tailwind CSS | Styling and responsive UI |
-| Google Gemini API | AI-powered requirement analysis and message rewriting |
-| Lucide React | Icons |
-| Browser Local Storage | Local persistence |
+- 🟢 Green — Initially confirmed information
+- 🔵 Blue — Information clarified afterward
+- 🟣 Purple — Opt-in protective guardrails
+- 🟡 Yellow — Items requiring clarification
 
-## 🤖 AI Tools Used
+The exported sign-off message remains clean and readable without the visual annotations.
 
-- **ChatGPT (OpenAI):** Used as an AI coding assistant for debugging, code optimization, implementation guidance, UI improvements, and troubleshooting during development.
-- **Google Gemini API:** Integrated into the application for AI-powered requirement analysis and client message rewriting.
+### 7. Tone Shifter
+Rewrites client-facing messages while preserving their original meaning and commitments.
+
+Supports:
+
+- **Channels:** WhatsApp and Email
+- **Tones:** Informal, Neutral, and Formal
+- Editable generated messages
+- Editable email subjects
+- Copy-ready output
+
+The Tone Shifter is designed to preserve important project facts, scope, budgets, deadlines, deliverables, and commitments.
+
+---
 
 ## ⚙️ How It Works
 
-1. **Input:** Paste the original client brief.
-2. **Audit:** Gemini analyzes the brief and extracts requirements.
-3. **Review:** Examine confirmed facts, unclear statements, and missing decisions.
-4. **Refine:** Edit requirements and manage deliverables.
-5. **Protect:** Review scope guardrails and prepare the sign-off.
-6. **Communicate:** Use Tone Shifter to prepare client-facing messages.
+```text
+Client Conversation
+        |
+        v
+   AI Scope Audit
+        |
+        v
+  Structured Extraction
+        |
+        v
+  +----------------------+
+  | Confirmed Facts      |
+  | Unclear Requirements|
+  | Missing Decisions   |
+  +----------------------+
+        |
+        v
+ Evidence Verification
+        |
+        v
+ Clarification & Editing
+        |
+        v
+  Sign-Off Generation
+        |
+        v
+ Ready-to-Send Client Brief
+```
 
-BriefReady combines AI-based language understanding with deterministic application logic for evidence checks, requirement tracking, and reviewer-controlled edits.
+### The Deterministic Layer
 
-## 🧠 What Makes BriefReady Different?
+BriefReady is not designed as a generic AI summarizer.
 
-Most AI tools focus on generating or summarizing project requirements.
+Its distinguishing approach combines AI-assisted extraction with programmatic evidence validation.
 
-BriefReady focuses on **protecting the agreed project scope**.
+For example, if the AI extracts a quotation as a confirmed requirement, the application checks whether that quotation actually exists in the original input.
 
-It helps users understand:
-- What the client originally said.
-- Which requirements were clarified later.
-- What has been edited by the reviewer.
-- Which decisions are still pending.
-- What should be included in the final sign-off.
+This helps prevent fabricated evidence from being accepted as verified source text.
 
-The goal is to make project expectations more transparent and reduce avoidable scope disputes.
+---
 
-## 🖥️ Getting Started
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Full-stack application framework |
+| React | Interactive user interface |
+| TypeScript | Type safety and structured data |
+| Tailwind CSS | Responsive UI styling |
+| Google Gemini API | Requirement auditing and message rewriting |
+| Gemini 3.5 Flash-Lite | AI model used by the application |
+| `@google/genai` | Gemini API integration |
+| Lucide React | Interface icons |
+| Browser localStorage | Client-side persistence |
+| Vercel | Deployment and hosting |
+
+---
+
+## 🤖 AI Tools Used
+
+### Google Gemini API — Integrated AI Engine
+Used within the application for:
+- Analyzing client conversations.
+- Extracting structured project requirements.
+- Identifying vague and missing information.
+- Rewriting messages in different communication tones.
+
+### ChatGPT (OpenAI) — AI Coding Assistant
+Used during development for:
+- Debugging and troubleshooting.
+- Implementation guidance.
+- Code optimization and refactoring.
+- UI/UX improvements.
+- Understanding technical errors and deployment issues.
+
+**Note:** ChatGPT assisted in development; Google Gemini powers the AI features integrated into the application.
+
+---
+
+## 🏗️ Project Structure
+
+```text
+BriefReady/
+│
+├── app/
+│   ├── api/
+│   │   ├── audit/
+│   │   │   └── route.ts
+│   │   └── tone-shift/
+│   │       └── route.ts
+│   │
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── public/
+│
+├── types/
+│   └── brief.ts
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── next.config.ts
+├── tsconfig.json
+└── README.md
+```
+
+---
+
+## 💻 Run Locally
 
 ### Prerequisites
-- Node.js (LTS version recommended)
+
+- Node.js 20.9 or later
 - npm
-- A Google Gemini API key
+- Google Gemini API key
 
-### Installation
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Mehuli15/BriefReady.git
 ```
 
-Navigate into the project:
+### 2. Navigate into the project
 
 ```bash
-cd briefready
+cd BriefReady
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Environment Variables
+### 4. Configure environment variables
 
 Create a `.env.local` file in the project root:
 
@@ -130,63 +260,77 @@ Create a `.env.local` file in the project root:
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace the placeholder with your own Gemini API key.
+Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-**Important:** Never commit `.env.local` or expose your API key in the repository.
-
-### Run Locally
+### 5. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open your browser and visit:
+Open http://localhost:3000 in your browser.
 
-```text
-http://localhost:3000
+### 6. Build for production
+
+```bash
+npm run build
 ```
-
-## 📁 Project Structure
-
-```text
-briefready/
-├── app/
-│   ├── api/
-│   │   ├── audit/
-│   │   │   └── route.ts
-│   │   └── tone-shift/
-│   │       └── route.ts
-│   ├── page.tsx
-│   └── ...
-├── types/
-│   └── brief.ts
-├── public/
-├── .gitignore
-├── package.json
-└── README.md
-```
-
-*The structure above shows the main application areas; your repository may contain additional files.*
-
-## 🔒 Privacy and Security
-
-- Gemini API calls are handled through server-side API routes.
-- The API key is stored in an environment variable.
-- Working brief data is stored in the user's browser local storage.
-- Do not commit secrets, API keys, or private credentials to GitHub.
-
-## 🔮 Future Improvements
-
-1. **Automated Client Reply Re-Sync:** Compare new client messages with previously agreed requirements and identify scope changes or contradictions.
-2. **Domain-Specific Audit Presets:** Introduce specialized audit rules for websites, mobile applications, graphic design, and other project types.
-3. **One-Click Statement of Work Export:** Generate a professional downloadable Statement of Work PDF.
-
-## 👨‍💻 Project Information
-
-**Project:** BriefReady — Deterministic Scope Defense Workbench
-
-**Event:** CodeAstra India 2026
 
 ---
 
-**BriefReady — Clear requirements. Protected scope. Better client communication.**
+## 🔐 Privacy & Security
+
+- The Gemini API key is stored as a server-side environment variable.
+- API credentials should never be committed to GitHub.
+- `.env*` files are excluded through `.gitignore`.
+- BriefReady uses browser localStorage for client-side persistence.
+- Client requirements submitted for AI processing are sent to the configured Gemini API.
+
+Users should avoid submitting confidential information unless they are authorized to share it with the configured AI service.
+
+---
+
+## 🌱 Future Scope
+
+Potential improvements include:
+
+1. **Automated Client Reply Re-Sync** — Automatically identify new client clarifications and reconnect them to existing requirements.
+2. **Domain-Specific Audit Presets** — Specialized auditing templates for web development, UI/UX design, writing, and other freelance services.
+3. **Statement of Work Export** — Generate professional, downloadable project scope documents.
+4. **Enhanced Evidence and Version Tracking** — Maintain a clearer history of requirement changes and their supporting evidence.
+
+---
+
+## 🎯 Competitive Differentiation
+
+Unlike generic AI summarization tools, BriefReady focuses on protecting project scope.
+
+| Generic AI Summarizer | BriefReady |
+|---|---|
+| Produces a conversational summary | Produces a structured scope audit |
+| May infer missing details | Explicitly marks missing decisions |
+| Does not necessarily verify quotations | Validates extracted evidence programmatically |
+| Treats requirements as a summary | Tracks confirmations and clarifications |
+| Produces general text | Generates a structured client sign-off |
+
+**BriefReady transforms AI-generated understanding into evidence-backed project commitments.**
+
+---
+
+## 🏆 Project Information
+
+**Project:** BriefReady — Deterministic Scope Auditing & Sign-Off Workbench
+
+**Hackathon:** CodeAstra India 2026
+
+**Team Size:** 1
+
+**Role:** Solo Full-Stack Developer & Product Designer
+
+**Live Application:** https://brief-ready-blue.vercel.app/
+
+---
+
+## 📄 License
+
+This project is currently a hackathon project. No open-source license has been specified.
